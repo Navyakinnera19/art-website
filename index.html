@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ArtKart</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LANDING PAGE -->
+<div id="landingPage" class="landing-page">
+  <div class="top-login">
+    <span>Click here to login</span>
+    <button onclick="openLogin()">Login</button>
+  </div>
+
+  <div class="center-text">
+    <h1>ArtKart 🎨</h1>
+    <h2>Welcome to ArtKart</h2>
+  </div>
+</div>
+
+<!-- LOGIN POPUP -->
+<div id="loginPopup" class="login-popup">
+  <div class="login-box">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="loginUser()">Login</button>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="menu-icon" onclick="toggleMenu()">☰</div>
+  <div class="logo">ArtKart 🎨</div>
+  <input type="text" id="searchInput" placeholder="Search products..." onkeyup="searchProducts()">
+  <button class="cart-btn" onclick="goToCart()">Cart (<span id="cartCount">0</span>)</button>
+</header>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <h3>Categories</h3>
+  <ul>
+    <li onclick="filterCategory('all')">All</li>
+    <li onclick="filterCategory('painting')">Painting</li>
+    <li onclick="filterCategory('sketching')">Sketching</li>
+    <li onclick="filterCategory('craft')">Craft</li>
+    <li onclick="filterCategory('accessories')">Accessories</li>
+  </ul>
+</aside>
+
+<!-- PRODUCTS -->
+<section class="products" id="shopSection">
+
+<!-- 15 PRODUCTS -->
+<div class="card" data-category="painting">
+<img src="images/watercolor.jpg">
+<p>Watercolor Set</p>
+<span>₹350</span>
+<button onclick="addToCart('Watercolor Set',350,'images/watercolor.jpg')">Add to Cart</button>
+</div>
+
+<div class="card" data-category="painting">
+<img src="images/acrylic.jpg">
+<p>Acrylic Paint</p>
+<span>₹450</span>
+<button onclick="addToCart('Acrylic Paint',450,'images/acrylic.jpg')">Add to Cart</button>
+</div>
+
+<div class="card" data-category="sketching">
+<img src="images/sketch-pencil.jpg">
+<p>Sketch Pencil</p>
+<span>₹200</span>
+<button onclick="addToCart('Sketch Pencil',200,'images/sketch-pencil.jpg')">Add to Cart</button>
+</div>
+
+<div class="card" data-category="sketching">
+<img src="images/charcoal.jpg">
+<p>Charcoal</p>
+<span>₹180</span>
+<button onclick="addToCart('Charcoal',180,'images/charcoal.jpg')">Add to Cart</button>
+</div>
+
+<div class="card" data-category="craft">
+<img src="images/glue-gun.jpg">
+<p>Glue Gun</p>
+<span>₹400</span>
+<button onclick="addToCart('Glue Gun',400,'images/glue-gun.jpg')">Add to Cart</button>
+</div>
+
+<div class="card" data-category="craft">
+<img src="images/scissors.jpg">
+<p>Scissors</p>
+<span>₹150</span>
+<button onclick="addToCart('Scissors',150,'images/scissors.jpg')">Add to Cart</button>
+</div>
+
+<div class="card" data-category="accessories">
+<img src="images/palette.jpg">
+<p>Palette</p>
+<span>₹120</span>
+<button onclick="addToCart('Palette',120,'images/palette.jpg')">Add to Cart</button>
+</div>
+
+<div class="card" data-category="accessories">
+<img src="images/pencil-pouch.jpg">
+<p>Pencil Pouch</p>
+<span>₹250</span>
+<button onclick="addToCart('Pencil Pouch',250,'images/pencil-pouch.jpg')">Add to Cart</button>
+</div>
+
+<div class="card" data-category="painting">
+<img src="images/brush-set.jpg">
+<p>Brush Set</p>
+<span>₹300</span>
+<button onclick="addToCart('Brush Set',300,'images/brush-set.jpg')">Add to Cart</button>
+</div>
+
+<div class="card" data-category="sketching">
+<img src="images/workbook.jpg">
+<p>Workbook</p>
+<span>₹280</span>
+<button onclick="addToCart('Workbook',280,'images/workbook.jpg')">Add to Cart</button>
+</div>
+
+<div class="card" data-category="craft">
+<img src="images/tapes.jpg">
+<p>Tapes</p>
+<span>₹90</span>
+<button onclick="addToCart('Tapes',90,'images/tapes.jpg')">Add to Cart</button>
+</div>
+
+<div class="card" data-category="painting">
+<img src="images/canvas.jpg">
+<p>Canvas</p>
+<span>₹500</span>
+<button onclick="addToCart('Canvas',500,'images/canvas.jpg')">Add to Cart</button>
+</div>
+
+<div class="card" data-category="accessories">
+<img src="images/color-paper.jpg">
+<p>Color Paper</p>
+<span>₹220</span>
+<button onclick="addToCart('Color Paper',220,'images/color-paper.jpg')">Add to Cart</button>
+</div>
+
+<div class="card" data-category="painting">
+<img src="images/ink.jpg">
+<p>Ink</p>
+<span>₹190</span>
+<button onclick="addToCart('Ink',190,'images/ink.jpg')">Add to Cart</button>
+</div>
+
+<div class="card" data-category="sketching">
+<img src="images/drawing-board.jpg">
+<p>Drawing Board</p>
+<span>₹600</span>
+<button onclick="addToCart('Drawing Board',600,'images/drawing-board.jpg')">Add to Cart</button>
+</div>
+
+</section>
+
+<!-- CART PAGE -->
+<section class="cart-page" id="cartPage">
+<h2>My Cart</h2>
+<div id="cartContainer"></div>
+<h3>Total: ₹<span id="cartTotal">0</span></h3>
+<button onclick="clearCart()">Clear Cart</button>
+<button onclick="goBack()">Back to Shop</button>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
