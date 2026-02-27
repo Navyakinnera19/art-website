@@ -13,7 +13,7 @@ window.onload = function () {
 
 // ── PAGE NAVIGATION ──
 function hideAll() {
-    ['mainPage','loginPage','registerPage','storePage','cartPage','forgotPage']
+    ['mainPage','loginPage','registerPage','storePage','cartPage','forgotPage','wishlistPage']
         .forEach(id => {
             const el = document.getElementById(id);
             if (el) { el.style.display = 'none'; el.classList.remove('page-fade'); }
@@ -174,13 +174,16 @@ function addToCart(name, price, img) {
 
 function updateCartCount() {
     const count = cart.reduce((s, i) => s + i.qty, 0);
-    const el = document.getElementById('cartCount');
-    if (el) {
-        el.textContent = count;
-        el.classList.remove('badge-pop');
-        void el.offsetWidth; // force reflow so animation restarts
-        el.classList.add('badge-pop');
-    }
+    // Update all cart count badges (store page + wishlist page)
+    ['cartCount', 'cartCountWishlist'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.textContent = count;
+            el.classList.remove('badge-pop');
+            void el.offsetWidth;
+            el.classList.add('badge-pop');
+        }
+    });
 }
 
 function renderCart() {
@@ -245,49 +248,75 @@ function addToWishlist(name, price, img, btn) {
         return;
     }
     wishlist.push({ name, price, img });
-    document.getElementById('wishlistCount').textContent = wishlist.length;
+    updateWishlistCount();
     if (btn) { btn.textContent = '♥'; btn.classList.add('wishlisted'); }
     showToast(name + ' added to Wishlist ♡', 'success');
 }
 
+function updateWishlistCount() {
+    const count = wishlist.length;
+    // Update badge on store page header
+    const el = document.getElementById('wishlistCount');
+    if (el) {
+        el.textContent = count;
+        el.classList.remove('badge-pop');
+        void el.offsetWidth;
+        el.classList.add('badge-pop');
+    }
+    // Update count on wishlist page hero
+    const pageCount = document.getElementById('wishlistPageCount');
+    if (pageCount) pageCount.textContent = count;
+}
+
+// Navigate to wishlist as a full separate page
 function goToWishlist() {
-    renderWishlist();
-    document.getElementById('wishlistPage').style.display = 'block';
-}
-
-function closeWishlist() {
-    document.getElementById('wishlistPage').style.display = 'none';
     hideAll();
-    document.getElementById('storePage').style.display = 'block';
+    showPage('wishlistPage', 'block');
+    renderWishlistPage();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function renderWishlist() {
-    const container = document.getElementById('wishlistContainer');
+// Render wishlist as a full page grid
+function renderWishlistPage() {
+    const container = document.getElementById('wishlistPageContainer');
+    const emptyState = document.getElementById('wishlistEmpty');
+    const pageCount = document.getElementById('wishlistPageCount');
+
+    if (pageCount) pageCount.textContent = wishlist.length;
+    // Sync cart count badge on wishlist page
+    const cartCountEl = document.getElementById('cartCountWishlist');
+    if (cartCountEl) cartCountEl.textContent = cart.reduce((s, i) => s + i.qty, 0);
+
     if (wishlist.length === 0) {
-        container.innerHTML = '<p style="color:#a09080; text-align:center; padding:30px 0; font-style:italic;">Your wishlist is empty.</p>';
+        container.innerHTML = '';
+        if (emptyState) emptyState.style.display = 'flex';
         return;
     }
+
+    if (emptyState) emptyState.style.display = 'none';
+
     container.innerHTML = wishlist.map((item, i) => `
-        <div class="cart-row" id="wish-row-${i}">
-            <img src="${item.img}" alt="${item.name}">
-            <span style="flex:1; font-weight:600; font-size:14px;">${item.name}</span>
-            <span style="color:var(--teal); font-weight:600; margin-right:10px; font-size:14px;">₹${item.price}</span>
-            <button onclick="addToCart('${item.name}',${item.price},'${item.img}')"
-                style="background:var(--charcoal); color:white; border:none; padding:6px 12px; border-radius:8px; cursor:pointer; font-size:12px; font-family:'DM Sans',sans-serif; margin-right:6px; transition:background 0.2s ease;"
-                onmouseover="this.style.background='var(--teal)'"
-                onmouseout="this.style.background='var(--charcoal)'">Add to Cart</button>
-            <button onclick="removeFromWishlist(${i})"
-                style="background:none; border:1px solid #e05252; color:#e05252; padding:6px 10px; border-radius:8px; cursor:pointer; font-size:12px; font-family:'DM Sans',sans-serif; transition:all 0.2s ease;"
-                onmouseover="this.style.background='#e05252';this.style.color='white';"
-                onmouseout="this.style.background='none';this.style.color='#e05252';">✕</button>
+        <div class="wishlist-product-card" id="wcard-${i}">
+            <div class="wishlist-card-img-wrap">
+                <img src="${item.img}" alt="${item.name}">
+                <button class="wishlist-remove-corner-btn" onclick="removeFromWishlist(${i})" title="Remove from wishlist">✕</button>
+            </div>
+            <div class="wishlist-card-body">
+                <div class="wishlist-card-name">${item.name}</div>
+                <div class="wishlist-card-price">₹${item.price}</div>
+                <div class="wishlist-card-actions">
+                    <button class="wishlist-add-cart-btn" onclick="addToCart('${item.name}', ${item.price}, '${item.img}')">Add to Cart</button>
+                    <button class="wishlist-remove-btn" onclick="removeFromWishlist(${i})" title="Remove">🗑</button>
+                </div>
+            </div>
         </div>`).join('');
 }
 
 function removeFromWishlist(index) {
     const removedName = wishlist[index].name;
     wishlist.splice(index, 1);
-    document.getElementById('wishlistCount').textContent = wishlist.length;
-    // Reset heart on card
+    updateWishlistCount();
+    // Reset heart button on store page cards
     document.querySelectorAll('.wishlist-heart-btn').forEach(btn => {
         const card = btn.closest('.card');
         if (card && card.querySelector('h4').textContent === removedName) {
@@ -295,7 +324,7 @@ function removeFromWishlist(index) {
             btn.classList.remove('wishlisted');
         }
     });
-    renderWishlist();
+    renderWishlistPage();
     showToast('Item removed from Wishlist.', 'error');
 }
 

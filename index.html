@@ -334,21 +334,52 @@
         </div>
     </div>
 
-    <!-- ═══════════════════════════════ WISHLIST PAGE ═══════════════════════════════ -->
-    <div id="wishlistPage" class="overlay-page">
-        <div class="overlay-card">
-            <button onclick="closeWishlist()" class="back-to-shop-btn">
-                <span class="btn-arrow">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M19 12H5M5 12l6-6M5 12l6 6"/>
-                    </svg>
-                </span>
-                <span>Back to Shop</span>
-            </button>
-            <h2 class="overlay-title">♡ Wishlist</h2>
-            <div id="wishlistContainer"></div>
+    <!-- ═══════════════════════════════ WISHLIST PAGE (FULL PAGE) ═══════════════════════════════ -->
+    <div id="wishlistPage" style="display:none;">
+        <header class="wishlist-header">
+            <div class="wishlist-header-left">
+                <button onclick="goBackToShop()" class="back-to-shop-btn">
+                    <span class="btn-arrow">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 12H5M5 12l6-6M5 12l6 6"/>
+                        </svg>
+                    </span>
+                    <span>Back to Shop</span>
+                </button>
+                <div class="logo-text" style="margin-left:20px;">ArtKart <span class="logo-dot">✦</span></div>
+            </div>
+            <div class="header-right">
+                <button class="pro-cart-btn" onclick="goToCart()">Cart <span class="badge" id="cartCountWishlist">0</span></button>
+                <button class="logout-btn-header" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <div class="wishlist-page-container">
+            <!-- Hero Banner -->
+            <div class="wishlist-hero-banner">
+                <div class="wishlist-hero-content">
+                    <p class="hero-eyebrow" style="animation:none;">Your Saved Items</p>
+                    <h2 class="wishlist-page-title">My Wishlist <span class="wishlist-count-badge" id="wishlistPageCount">0</span></h2>
+                    <p class="wishlist-page-sub">Items you love, saved for later.</p>
+                </div>
+                <div class="wishlist-hero-deco">♡</div>
+            </div>
+
+            <!-- Wishlist Grid -->
+            <div class="wishlist-grid-section">
+                <div id="wishlistPageContainer" class="wishlist-page-grid"></div>
+
+                <!-- Empty State -->
+                <div id="wishlistEmpty" class="wishlist-empty-state" style="display:none;">
+                    <div class="empty-heart">♡</div>
+                    <h3>Your wishlist is empty</h3>
+                    <p>Browse our collections and save items you love.</p>
+                    <button class="explore-collections-btn" style="animation:none;" onclick="goBackToShop()">Explore Collections →</button>
+                </div>
+            </div>
         </div>
     </div>
+
     <button id="backToTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" 
   style="display:none; position:fixed; bottom:32px; right:32px; z-index:9999;
   width:46px; height:46px; border-radius:50%; background:var(--teal); color:white;
