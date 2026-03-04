@@ -67,16 +67,39 @@ function loginUser() {
 
 function handleRecovery() {
     const input = document.getElementById('recoveryInput').value.trim();
-    if (!input) { showToast('Please enter your email or phone number.', 'error'); return; }
+
+    if (!input) {
+        showToast('Please enter your email or phone number.', 'error');
+        return;
+    }
+
+    // Check if input looks like a phone number (digits only or starts with +)
+    const isPhone = /^\+?\d+$/.test(input.replace(/[\s\-()]/g, ''));
+
+    if (isPhone) {
+        // Strip non-digit characters for length check
+        const digitsOnly = input.replace(/\D/g, '');
+        if (digitsOnly.length !== 10) {
+            showToast('Phone number must be exactly 10 digits.', 'error');
+            return;
+        }
+    } else {
+        // Basic email format validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(input)) {
+            showToast('Please enter a valid email address.', 'error');
+            return;
+        }
+    }
+
     showToast('Recovery link sent to: ' + input, 'success');
     setTimeout(goToLogin, 1800);
 }
 
 // ── FILTER MENU ──
 function toggleMenu() {
-    const menu = document.getElementById('filterMenu');
-    if (!menu) return;
-    menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+    const menu = document.getElementById("filterMenu");
+    menu.classList.toggle("active");
 }
 
 function resetAllFilters() {
@@ -174,7 +197,6 @@ function addToCart(name, price, img) {
 
 function updateCartCount() {
     const count = cart.reduce((s, i) => s + i.qty, 0);
-    // Update all cart count badges (store page + wishlist page)
     ['cartCount', 'cartCountWishlist'].forEach(id => {
         const el = document.getElementById(id);
         if (el) {
@@ -255,7 +277,6 @@ function addToWishlist(name, price, img, btn) {
 
 function updateWishlistCount() {
     const count = wishlist.length;
-    // Update badge on store page header
     const el = document.getElementById('wishlistCount');
     if (el) {
         el.textContent = count;
@@ -263,12 +284,10 @@ function updateWishlistCount() {
         void el.offsetWidth;
         el.classList.add('badge-pop');
     }
-    // Update count on wishlist page hero
     const pageCount = document.getElementById('wishlistPageCount');
     if (pageCount) pageCount.textContent = count;
 }
 
-// Navigate to wishlist as a full separate page
 function goToWishlist() {
     hideAll();
     showPage('wishlistPage', 'block');
@@ -276,14 +295,12 @@ function goToWishlist() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// Render wishlist as a full page grid
 function renderWishlistPage() {
     const container = document.getElementById('wishlistPageContainer');
     const emptyState = document.getElementById('wishlistEmpty');
     const pageCount = document.getElementById('wishlistPageCount');
 
     if (pageCount) pageCount.textContent = wishlist.length;
-    // Sync cart count badge on wishlist page
     const cartCountEl = document.getElementById('cartCountWishlist');
     if (cartCountEl) cartCountEl.textContent = cart.reduce((s, i) => s + i.qty, 0);
 
@@ -316,7 +333,6 @@ function removeFromWishlist(index) {
     const removedName = wishlist[index].name;
     wishlist.splice(index, 1);
     updateWishlistCount();
-    // Reset heart button on store page cards
     document.querySelectorAll('.wishlist-heart-btn').forEach(btn => {
         const card = btn.closest('.card');
         if (card && card.querySelector('h4').textContent === removedName) {
@@ -376,19 +392,22 @@ function showConfirm(message, onConfirm) {
     document.body.appendChild(overlay);
     requestAnimationFrame(() => overlay.classList.add('pro-confirm-show'));
 }
+
 // ── CAROUSEL SCROLL ──
 function scrollCarousel(id, direction) {
     const track = document.getElementById(id);
     if (!track) return;
     const cardWidth = track.querySelector('.card')?.offsetWidth || 220;
-    const scrollAmount = (cardWidth + 20) * 2; // scroll 2 cards at a time
+    const scrollAmount = cardWidth + 20;
     track.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
 }
+
 // ── BACK TO TOP ──
 window.addEventListener('scroll', () => {
     const btn = document.getElementById('backToTopBtn');
     if (btn) btn.style.display = window.scrollY > 300 ? 'block' : 'none';
 });
+
 // ── CLOSE FILTER ON OUTSIDE CLICK ──
 document.addEventListener('click', (e) => {
     const menu = document.getElementById('filterMenu');
@@ -399,3 +418,10 @@ document.addEventListener('click', (e) => {
         }
     }
 });
+
+function goToHome() {
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("registerPage").style.display = "none";
+    document.getElementById("forgotPage").style.display = "none";
+    document.getElementById("mainPage").style.display = "flex";
+}

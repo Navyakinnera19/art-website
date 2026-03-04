@@ -25,11 +25,21 @@
             <button class="explore-collections-btn" onclick="goToLogin()">Explore Collections →</button>
         </div>
         <div class="hero-deco"></div>
+
+        <footer class="hero-footer">
+            <p class="hero-footer-copy">© 2026 ArtKart. All rights reserved.</p>
+            <div class="hero-footer-socials">
+                <a href="https://www.instagram.com/artbynavyakinnera/" target="_blank" class="hero-social-link">Instagram</a>
+                <span class="hero-footer-sep">·</span>
+                <a href="https://in.pinterest.com/artbynavyakinnera/" target="_blank" class="hero-social-link">Pinterest</a>
+            </div>
+        </footer>
     </div>
 
     <!-- ═══════════════════════════════ LOGIN ═══════════════════════════════ -->
     <div id="loginPage" class="auth-page" style="display:none;">
         <div class="auth-box">
+            <button class="auth-back-btn" onclick="goToHome()">← Back</button>
             <p class="auth-eyebrow">Welcome Back</p>
             <h2>Sign In</h2>
             <input type="text" id="username" placeholder="Username">
@@ -43,6 +53,7 @@
     <!-- ═══════════════════════════════ REGISTER ═══════════════════════════════ -->
     <div id="registerPage" class="auth-page" style="display:none;">
         <div class="auth-box">
+            <button class="auth-back-btn" onclick="goToHome()">← Back</button>
             <p class="auth-eyebrow">Join the Community</p>
             <h2>Create Account</h2>
             <input type="text" id="regUsername" placeholder="Choose a username">
@@ -57,8 +68,8 @@
         <div class="auth-box">
             <p class="auth-eyebrow">Account Recovery</p>
             <h2>Reset Password</h2>
-            <p class = "recovery-text"> Enter your email or phone to restore access.</p>
-            <input type="text" id="recoveryInput" placeholder="Email or Phone Number">
+            <p class="recovery-text">Enter your email or 10-digit phone number to restore access.</p>
+            <input type="text" id="recoveryInput" placeholder="Email or 10-digit Phone Number">
             <button class="auth-submit-btn" onclick="handleRecovery()">Send Recovery Link</button>
             <p class="auth-link" onclick="goToLogin()">Back to <span>Sign In</span></p>
         </div>
@@ -74,6 +85,7 @@
 
             <!-- FILTER MENU -->
             <div id="filterMenu">
+                <button class="menu-back-btn" onclick="toggleMenu()">← Back</button>
                 <button class="reset-filter-btn" onclick="resetAllFilters()">✕ Reset All Filters</button>
 
                 <p class="filter-label">Max Price: ₹<span id="priceVal">1000</span></p>
@@ -95,6 +107,9 @@
                 <button class="filter-cat-btn" onclick="filterProducts('cat-studio')">Studio Accessories</button>
 
                 <div class="filter-divider"></div>
+
+                <!-- ── MOBILE LOGOUT (visible only on mobile) ── -->
+                <button class="filter-cat-btn mobile-menu-logout-btn" onclick="logout()">⎋ Logout</button>
             </div>
 
             <div class="search-container">
@@ -113,7 +128,7 @@
 
             <!-- ── PAINTING & INKS ── -->
             <div class="category-block" id="cat-painting">
-                <div class="cat-label"><span>01</span> Painting & Inks</div>
+                <div class="cat-label"> Painting & Inks</div>
                 <div class="carousel-wrapper">
                     <button class="carousel-arrow carousel-prev" onclick="scrollCarousel('carousel-painting', -1)">&#8592;</button>
                     <div class="product-grid carousel-track" id="carousel-painting">
@@ -122,8 +137,10 @@
                             <div class="card-info">
                                 <h4>Watercolor Set</h4>
                                 <p class="card-price">₹350</p>
-                                <button class="add-to-cart-btn" onclick="addToCart('Watercolor Set', 350, 'images/watercolor.jpg')">Add to Cart</button>
-                                <button class="wishlist-heart-btn" onclick="addToWishlist('Watercolor Set', 350, 'images/watercolor.jpg', this)">♡</button>
+                                <div class="card-btn-row">
+                                    <button class="add-to-cart-btn" onclick="addToCart('Watercolor Set', 350, 'images/watercolor.jpg')">Add to Cart</button>
+                                    <button class="wishlist-heart-btn" onclick="addToWishlist('Watercolor Set', 350, 'images/watercolor.jpg', this)">♡</button>
+                                </div>
                             </div>
                         </div>
                         <div class="card" data-price="450" data-color="red">
@@ -131,8 +148,10 @@
                             <div class="card-info">
                                 <h4>Acrylic Paint</h4>
                                 <p class="card-price">₹450</p>
-                                <button class="add-to-cart-btn" onclick="addToCart('Acrylic Paint', 450, 'images/acrylic.jpg')">Add to Cart</button>
-                                <button class="wishlist-heart-btn" onclick="addToWishlist('Acrylic Paint', 450, 'images/acrylic.jpg', this)">♡</button>
+                                <div class="card-btn-row">
+                                    <button class="add-to-cart-btn" onclick="addToCart('Acrylic Paint', 450, 'images/acrylic.jpg')">Add to Cart</button>
+                                    <button class="wishlist-heart-btn" onclick="addToWishlist('Acrylic Paint', 450, 'images/acrylic.jpg', this)">♡</button>
+                                </div>
                             </div>
                         </div>
                         <div class="card" data-price="300" data-color="black">
@@ -140,8 +159,10 @@
                             <div class="card-info">
                                 <h4>Brush Set</h4>
                                 <p class="card-price">₹300</p>
-                                <button class="add-to-cart-btn" onclick="addToCart('Brush Set', 300, 'images/brush-set.jpg')">Add to Cart</button>
-                                <button class="wishlist-heart-btn" onclick="addToWishlist('Brush Set', 300, 'images/brush-set.jpg', this)">♡</button>
+                                <div class="card-btn-row">
+                                    <button class="add-to-cart-btn" onclick="addToCart('Brush Set', 300, 'images/brush-set.jpg')">Add to Cart</button>
+                                    <button class="wishlist-heart-btn" onclick="addToWishlist('Brush Set', 300, 'images/brush-set.jpg', this)">♡</button>
+                                </div>
                             </div>
                         </div>
                         <div class="card" data-price="190" data-color="black">
@@ -149,8 +170,10 @@
                             <div class="card-info">
                                 <h4>Professional Ink</h4>
                                 <p class="card-price">₹190</p>
-                                <button class="add-to-cart-btn" onclick="addToCart('Professional Ink', 190, 'images/ink.jpg')">Add to Cart</button>
-                                <button class="wishlist-heart-btn" onclick="addToWishlist('Professional Ink', 190, 'images/ink.jpg', this)">♡</button>
+                                <div class="card-btn-row">
+                                    <button class="add-to-cart-btn" onclick="addToCart('Professional Ink', 190, 'images/ink.jpg')">Add to Cart</button>
+                                    <button class="wishlist-heart-btn" onclick="addToWishlist('Professional Ink', 190, 'images/ink.jpg', this)">♡</button>
+                                </div>
                             </div>
                         </div>
                         <div class="card" data-price="500" data-color="blue">
@@ -158,8 +181,10 @@
                             <div class="card-info">
                                 <h4>Blank Canvas</h4>
                                 <p class="card-price">₹500</p>
-                                <button class="add-to-cart-btn" onclick="addToCart('Blank Canvas', 500, 'images/canvas.jpg')">Add to Cart</button>
-                                <button class="wishlist-heart-btn" onclick="addToWishlist('Blank Canvas', 500, 'images/canvas.jpg', this)">♡</button>
+                                <div class="card-btn-row">
+                                    <button class="add-to-cart-btn" onclick="addToCart('Blank Canvas', 500, 'images/canvas.jpg')">Add to Cart</button>
+                                    <button class="wishlist-heart-btn" onclick="addToWishlist('Blank Canvas', 500, 'images/canvas.jpg', this)">♡</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -169,7 +194,7 @@
 
             <!-- ── SKETCHING ── -->
             <div class="category-block" id="cat-sketching">
-                <div class="cat-label"><span>02</span> Sketching & Drawing</div>
+                <div class="cat-label">Sketching & Drawing</div>
                 <div class="carousel-wrapper">
                     <button class="carousel-arrow carousel-prev" onclick="scrollCarousel('carousel-sketching', -1)">&#8592;</button>
                     <div class="product-grid carousel-track" id="carousel-sketching">
@@ -178,8 +203,10 @@
                             <div class="card-info">
                                 <h4>Sketch Pencils</h4>
                                 <p class="card-price">₹200</p>
-                                <button class="add-to-cart-btn" onclick="addToCart('Sketch Pencils', 200, 'images/sketch-pencil.jpg')">Add to Cart</button>
-                                <button class="wishlist-heart-btn" onclick="addToWishlist('Sketch Pencils', 200, 'images/sketch-pencil.jpg', this)">♡</button>
+                                <div class="card-btn-row">
+                                    <button class="add-to-cart-btn" onclick="addToCart('Sketch Pencils', 200, 'images/sketch-pencil.jpg')">Add to Cart</button>
+                                    <button class="wishlist-heart-btn" onclick="addToWishlist('Sketch Pencils', 200, 'images/sketch-pencil.jpg', this)">♡</button>
+                                </div>
                             </div>
                         </div>
                         <div class="card" data-price="180" data-color="black">
@@ -187,8 +214,10 @@
                             <div class="card-info">
                                 <h4>Charcoal Sticks</h4>
                                 <p class="card-price">₹180</p>
-                                <button class="add-to-cart-btn" onclick="addToCart('Charcoal Sticks', 180, 'images/charcoal.jpg')">Add to Cart</button>
-                                <button class="wishlist-heart-btn" onclick="addToWishlist('Charcoal Sticks', 180, 'images/charcoal.jpg', this)">♡</button>
+                                <div class="card-btn-row">
+                                    <button class="add-to-cart-btn" onclick="addToCart('Charcoal Sticks', 180, 'images/charcoal.jpg')">Add to Cart</button>
+                                    <button class="wishlist-heart-btn" onclick="addToWishlist('Charcoal Sticks', 180, 'images/charcoal.jpg', this)">♡</button>
+                                </div>
                             </div>
                         </div>
                         <div class="card" data-price="250" data-color="blue">
@@ -196,8 +225,10 @@
                             <div class="card-info">
                                 <h4>Calligraphy Pen</h4>
                                 <p class="card-price">₹250</p>
-                                <button class="add-to-cart-btn" onclick="addToCart('Calligraphy Pen', 250, 'images/calligraphy-pen.jpg')">Add to Cart</button>
-                                <button class="wishlist-heart-btn" onclick="addToWishlist('Calligraphy Pen', 250, 'images/calligraphy-pen.jpg', this)">♡</button>
+                                <div class="card-btn-row">
+                                    <button class="add-to-cart-btn" onclick="addToCart('Calligraphy Pen', 250, 'images/calligraphy-pen.jpg')">Add to Cart</button>
+                                    <button class="wishlist-heart-btn" onclick="addToWishlist('Calligraphy Pen', 250, 'images/calligraphy-pen.jpg', this)">♡</button>
+                                </div>
                             </div>
                         </div>
                         <div class="card" data-price="600" data-color="black">
@@ -205,8 +236,10 @@
                             <div class="card-info">
                                 <h4>Drawing Board</h4>
                                 <p class="card-price">₹600</p>
-                                <button class="add-to-cart-btn" onclick="addToCart('Drawing Board', 600, 'images/drawing-board.jpg')">Add to Cart</button>
-                                <button class="wishlist-heart-btn" onclick="addToWishlist('Drawing Board', 600, 'images/drawing-board.jpg', this)">♡</button>
+                                <div class="card-btn-row">
+                                    <button class="add-to-cart-btn" onclick="addToCart('Drawing Board', 600, 'images/drawing-board.jpg')">Add to Cart</button>
+                                    <button class="wishlist-heart-btn" onclick="addToWishlist('Drawing Board', 600, 'images/drawing-board.jpg', this)">♡</button>
+                                </div>
                             </div>
                         </div>
                         <div class="card" data-price="320" data-color="red">
@@ -214,8 +247,10 @@
                             <div class="card-info">
                                 <h4>Art Workbook</h4>
                                 <p class="card-price">₹320</p>
-                                <button class="add-to-cart-btn" onclick="addToCart('Art Workbook', 320, 'images/workbook.jpg')">Add to Cart</button>
-                                <button class="wishlist-heart-btn" onclick="addToWishlist('Art Workbook', 320, 'images/workbook.jpg', this)">♡</button>
+                                <div class="card-btn-row">
+                                    <button class="add-to-cart-btn" onclick="addToCart('Art Workbook', 320, 'images/workbook.jpg')">Add to Cart</button>
+                                    <button class="wishlist-heart-btn" onclick="addToWishlist('Art Workbook', 320, 'images/workbook.jpg', this)">♡</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -225,7 +260,7 @@
 
             <!-- ── CRAFT & TOOLS ── -->
             <div class="category-block" id="cat-craft">
-                <div class="cat-label"><span>03</span> Craft & Tools</div>
+                <div class="cat-label"> Craft & Tools</div>
                 <div class="carousel-wrapper">
                     <button class="carousel-arrow carousel-prev" onclick="scrollCarousel('carousel-craft', -1)">&#8592;</button>
                     <div class="product-grid carousel-track" id="carousel-craft">
@@ -234,8 +269,10 @@
                             <div class="card-info">
                                 <h4>Hot Glue Gun</h4>
                                 <p class="card-price">₹400</p>
-                                <button class="add-to-cart-btn" onclick="addToCart('Hot Glue Gun', 400, 'images/glue-gun.jpg')">Add to Cart</button>
-                                <button class="wishlist-heart-btn" onclick="addToWishlist('Hot Glue Gun', 400, 'images/glue-gun.jpg', this)">♡</button>
+                                <div class="card-btn-row">
+                                    <button class="add-to-cart-btn" onclick="addToCart('Hot Glue Gun', 400, 'images/glue-gun.jpg')">Add to Cart</button>
+                                    <button class="wishlist-heart-btn" onclick="addToWishlist('Hot Glue Gun', 400, 'images/glue-gun.jpg', this)">♡</button>
+                                </div>
                             </div>
                         </div>
                         <div class="card" data-price="150" data-color="red">
@@ -243,8 +280,10 @@
                             <div class="card-info">
                                 <h4>Craft Scissors</h4>
                                 <p class="card-price">₹150</p>
-                                <button class="add-to-cart-btn" onclick="addToCart('Craft Scissors', 150, 'images/scissors.jpg')">Add to Cart</button>
-                                <button class="wishlist-heart-btn" onclick="addToWishlist('Craft Scissors', 150, 'images/scissors.jpg', this)">♡</button>
+                                <div class="card-btn-row">
+                                    <button class="add-to-cart-btn" onclick="addToCart('Craft Scissors', 150, 'images/scissors.jpg')">Add to Cart</button>
+                                    <button class="wishlist-heart-btn" onclick="addToWishlist('Craft Scissors', 150, 'images/scissors.jpg', this)">♡</button>
+                                </div>
                             </div>
                         </div>
                         <div class="card" data-price="120" data-color="red">
@@ -252,8 +291,10 @@
                             <div class="card-info">
                                 <h4>Washi Tapes</h4>
                                 <p class="card-price">₹120</p>
-                                <button class="add-to-cart-btn" onclick="addToCart('Washi Tapes', 120, 'images/tapes.jpg')">Add to Cart</button>
-                                <button class="wishlist-heart-btn" onclick="addToWishlist('Washi Tapes', 120, 'images/tapes.jpg', this)">♡</button>
+                                <div class="card-btn-row">
+                                    <button class="add-to-cart-btn" onclick="addToCart('Washi Tapes', 120, 'images/tapes.jpg')">Add to Cart</button>
+                                    <button class="wishlist-heart-btn" onclick="addToWishlist('Washi Tapes', 120, 'images/tapes.jpg', this)">♡</button>
+                                </div>
                             </div>
                         </div>
                         <div class="card" data-price="100" data-color="blue">
@@ -261,8 +302,10 @@
                             <div class="card-info">
                                 <h4>Eraser Set</h4>
                                 <p class="card-price">₹100</p>
-                                <button class="add-to-cart-btn" onclick="addToCart('Eraser Set', 100, 'images/eraser-set.jpg')">Add to Cart</button>
-                                <button class="wishlist-heart-btn" onclick="addToWishlist('Eraser Set', 100, 'images/eraser-set.jpg', this)">♡</button>
+                                <div class="card-btn-row">
+                                    <button class="add-to-cart-btn" onclick="addToCart('Eraser Set', 100, 'images/eraser-set.jpg')">Add to Cart</button>
+                                    <button class="wishlist-heart-btn" onclick="addToWishlist('Eraser Set', 100, 'images/eraser-set.jpg', this)">♡</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -272,7 +315,7 @@
 
             <!-- ── STUDIO ACCESSORIES ── -->
             <div class="category-block" id="cat-studio">
-                <div class="cat-label"><span>04</span> Studio Accessories</div>
+                <div class="cat-label"> Studio Accessories</div>
                 <div class="carousel-wrapper">
                     <button class="carousel-arrow carousel-prev" onclick="scrollCarousel('carousel-studio', -1)">&#8592;</button>
                     <div class="product-grid carousel-track" id="carousel-studio">
@@ -281,8 +324,10 @@
                             <div class="card-info">
                                 <h4>Mixing Palette</h4>
                                 <p class="card-price">₹120</p>
-                                <button class="add-to-cart-btn" onclick="addToCart('Mixing Palette', 120, 'images/palette.jpg')">Add to Cart</button>
-                                <button class="wishlist-heart-btn" onclick="addToWishlist('Mixing Palette', 120, 'images/palette.jpg', this)">♡</button>
+                                <div class="card-btn-row">
+                                    <button class="add-to-cart-btn" onclick="addToCart('Mixing Palette', 120, 'images/palette.jpg')">Add to Cart</button>
+                                    <button class="wishlist-heart-btn" onclick="addToWishlist('Mixing Palette', 120, 'images/palette.jpg', this)">♡</button>
+                                </div>
                             </div>
                         </div>
                         <div class="card" data-price="250" data-color="black">
@@ -290,8 +335,10 @@
                             <div class="card-info">
                                 <h4>Pencil Pouch</h4>
                                 <p class="card-price">₹250</p>
-                                <button class="add-to-cart-btn" onclick="addToCart('Pencil Pouch', 250, 'images/pencil-pouch.jpg')">Add to Cart</button>
-                                <button class="wishlist-heart-btn" onclick="addToWishlist('Pencil Pouch', 250, 'images/pencil-pouch.jpg', this)">♡</button>
+                                <div class="card-btn-row">
+                                    <button class="add-to-cart-btn" onclick="addToCart('Pencil Pouch', 250, 'images/pencil-pouch.jpg')">Add to Cart</button>
+                                    <button class="wishlist-heart-btn" onclick="addToWishlist('Pencil Pouch', 250, 'images/pencil-pouch.jpg', this)">♡</button>
+                                </div>
                             </div>
                         </div>
                         <div class="card" data-price="210" data-color="red">
@@ -299,8 +346,10 @@
                             <div class="card-info">
                                 <h4>Color Paper</h4>
                                 <p class="card-price">₹210</p>
-                                <button class="add-to-cart-btn" onclick="addToCart('Color Paper', 210, 'images/color-paper.jpg')">Add to Cart</button>
-                                <button class="wishlist-heart-btn" onclick="addToWishlist('Color Paper', 210, 'images/color-paper.jpg', this)">♡</button>
+                                <div class="card-btn-row">
+                                    <button class="add-to-cart-btn" onclick="addToCart('Color Paper', 210, 'images/color-paper.jpg')">Add to Cart</button>
+                                    <button class="wishlist-heart-btn" onclick="addToWishlist('Color Paper', 210, 'images/color-paper.jpg', this)">♡</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -309,6 +358,7 @@
             </div>
 
         </main>
+
     </div>
 
     <!-- ═══════════════════════════════ CART PAGE ═══════════════════════════════ -->
@@ -334,7 +384,7 @@
         </div>
     </div>
 
-    <!-- ═══════════════════════════════ WISHLIST PAGE (FULL PAGE) ═══════════════════════════════ -->
+    <!-- ═══════════════════════════════ WISHLIST PAGE ═══════════════════════════════ -->
     <div id="wishlistPage" style="display:none;">
         <header class="wishlist-header">
             <div class="wishlist-header-left">
@@ -355,7 +405,6 @@
         </header>
 
         <div class="wishlist-page-container">
-            <!-- Hero Banner -->
             <div class="wishlist-hero-banner">
                 <div class="wishlist-hero-content">
                     <p class="hero-eyebrow" style="animation:none;">Your Saved Items</p>
@@ -365,11 +414,8 @@
                 <div class="wishlist-hero-deco">♡</div>
             </div>
 
-            <!-- Wishlist Grid -->
             <div class="wishlist-grid-section">
                 <div id="wishlistPageContainer" class="wishlist-page-grid"></div>
-
-                <!-- Empty State -->
                 <div id="wishlistEmpty" class="wishlist-empty-state" style="display:none;">
                     <div class="empty-heart">♡</div>
                     <h3>Your wishlist is empty</h3>
@@ -381,10 +427,10 @@
     </div>
 
     <button id="backToTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" 
-  style="display:none; position:fixed; bottom:32px; right:32px; z-index:9999;
-  width:46px; height:46px; border-radius:50%; background:var(--teal); color:white;
-  border:none; font-size:20px; cursor:pointer; box-shadow:0 4px 16px rgba(13,79,79,0.3);
-  transition:all 0.3s ease;">↑</button>
+        style="display:none; position:fixed; bottom:32px; right:32px; z-index:9999;
+        width:46px; height:46px; border-radius:50%; background:var(--teal); color:white;
+        border:none; font-size:20px; cursor:pointer; box-shadow:0 4px 16px rgba(13,79,79,0.3);
+        transition:all 0.3s ease;">↑</button>
 
     <script src="script.js"></script>
 </body>
